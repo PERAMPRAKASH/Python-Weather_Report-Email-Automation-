@@ -9,8 +9,11 @@ BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 CITY = "Hyderabad"
 
-SENDER_EMAIL = "peramprakash84@gmail.com"
-RECEIVER_EMAIL = "peramprakash84@gmail.com"
+SENDER_EMAIL = os.getenv("SENDER_EMAIL")
+RECEIVER_EMAIL = os.getenv("RECEIVER_EMAIL")
+
+if not SENDER_EMAIL or not RECEIVER_EMAIL:
+    raise ValueError("Email configuration is missing.")
 
 
 def get_secret(environment_name, local_file):
